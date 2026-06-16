@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login - SalmoGuard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="robots" content="noindex">
+</head>
+<body class="bg-gray-50">
+  <main class="max-w-md mx-auto mt-16 p-6 bg-white rounded shadow">
+    <h1 class="text-2xl font-bold mb-4">Login</h1>
+    <form id="loginForm" class="space-y-4">
+      <input id="email" type="email" placeholder="Email" required class="w-full p-2 border rounded" />
+      <input id="password" type="password" placeholder="Password" required class="w-full p-2 border rounded" />
+      <div class="flex justify-between items-center">
+        <a href="/frontend/register.html" class="text-sm text-blue-600">Create account</a>
+        <button class="px-4 py-2 bg-blue-600 text-white rounded">Login</button>
+      </div>
+    </form>
+    <div id="msg" class="mt-4 text-sm text-red-600"></div>
+  </main>
+  <script>
+  document.getElementById('loginForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const resp = await fetch('/api/auth/login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email, password})});
+    if(!resp.ok){ document.getElementById('msg').innerText = 'Login failed'; return; }
+    const data = await resp.json();
+    localStorage.setItem('token', data.token);
+    window.location.href = '/frontend/dashboard.html';
+  })
+  </script>
+</body>
+</html>

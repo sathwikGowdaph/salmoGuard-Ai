@@ -1,0 +1,31 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: salmo
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  ai:
+    build: ./ai_service
+    command: uvicorn main:app --host 0.0.0.0 --port 8000
+    ports:
+      - '8000:8000'
+    depends_on:
+      - postgres
+
+  web:
+    build: ./backend/SalmoGuard.Api
+    ports:
+      - '5000:80'
+    depends_on:
+      - postgres
+      - ai
+
+volumes:
+  db-data:

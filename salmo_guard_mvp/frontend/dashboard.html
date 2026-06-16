@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SalmoGuard Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <header class="p-4 bg-white shadow">
+    <div class="max-w-5xl mx-auto flex justify-between items-center">
+      <div class="text-xl font-bold">SalmoGuard AI</div>
+      <div class="space-x-2">
+        <a href="/frontend/login.html" id="loginBtn" class="px-3 py-1 bg-blue-500 text-white rounded">Login</a>
+        <a href="/frontend/register.html" id="registerBtn" class="px-3 py-1 bg-green-500 text-white rounded">Register</a>
+        <button id="logout" class="px-3 py-1 bg-red-500 text-white rounded hidden">Logout</button>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-5xl mx-auto p-6">
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="p-4 bg-white rounded shadow">
+        <h4 class="text-sm text-gray-500">Total Images</h4>
+        <div id="totalImages" class="text-2xl font-bold">0</div>
+      </div>
+      <div class="p-4 bg-white rounded shadow">
+        <h4 class="text-sm text-green-600">Healthy</h4>
+        <div id="healthy" class="text-2xl font-bold text-green-600">0</div>
+      </div>
+      <div class="p-4 bg-white rounded shadow">
+        <h4 class="text-sm text-red-600">Abnormal</h4>
+        <div id="abnormal" class="text-2xl font-bold text-red-600">0</div>
+      </div>
+    </section>
+
+    <section class="p-4 bg-white rounded shadow mb-6">
+      <h3 class="font-semibold mb-2">Upload Image</h3>
+      <form id="uploadForm" class="flex flex-col md:flex-row gap-4 items-center">
+        <input type="file" id="fileInput" accept="image/*" />
+        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">Analyze</button>
+      </form>
+      <div id="preview" class="mt-4"></div>
+      <div id="result" class="mt-4"></div>
+    </section>
+
+    <section class="p-4 bg-white rounded shadow">
+      <h3 class="font-semibold mb-2">Recent Predictions</h3>
+      <div id="recent"></div>
+    </section>
+  </main>
+  <script src="./js/app.js"></script>
+</body>
+</html>
